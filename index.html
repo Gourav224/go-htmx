@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.8/dist/htmx.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>HTMX & Go</title>
+</head>
+
+<body class="bg-gray-800 min-h-screen flex items-center justify-center p-6">
+
+    <div class="w-full max-w-4xl bg-white shadow-xl rounded-2xl p-10">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-10 text-center tracking-tight">
+            🎬 Films Manager
+        </h1>
+
+        <!-- Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+
+            <!-- Add Film Form -->
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Add a New Film</h2>
+
+                <form hx-post="/add-film/" hx-target="#films-list" hx-swap="beforeend" hx-indicator="#spinner"
+                    class="space-y-4 bg-gray-50 p-6 rounded-xl shadow">
+                    <input type="text" name="title" placeholder="Film Title"
+                        class="p-3 border rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required />
+
+                    <input type="text" name="director" placeholder="Director Name"
+                        class="p-3 border rounded-lg w-full focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required />
+
+                    <button type="submit"
+                        class="px-5 py-2.5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 flex items-center gap-2">
+                        <span>Add Film</span>
+
+                        <!-- Better Spinner -->
+                        <span id="spinner"
+                            class="htmx-indicator inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Film List -->
+            <div>
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">Film Collection</h2>
+
+                <div id="films-list" class="space-y-4">
+                    {{range .Films}}
+                        {{block "films-list-element" . }}
+                            <div class="p-4 bg-white border rounded-xl shadow-sm hover:shadow-md transition">
+                                <p class="text-lg font-semibold text-gray-900">{{ .Title }}</p>
+                                <p class="text-gray-500">— {{ .Director }}</p>
+                            </div>
+                        {{end}}
+                    {{end}}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
